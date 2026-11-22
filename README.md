@@ -15,6 +15,16 @@ node .claude/serve.mjs 5178
 
 then open http://127.0.0.1:5178/ (landing) or http://127.0.0.1:5178/app.html (app).
 
+## Deploy on Netlify
+
+`netlify.toml` holds the settings, so nothing needs typing in:
+
+1. In Netlify: **Add new site → Import an existing project → GitHub**, and pick this repo.
+2. Branch `main`. Leave the build command empty; the publish directory is the repo root (`.`).
+3. Deploy. Every push to `main` updates the live site.
+
+The landing page is at `/`, the app at `/app.html`.
+
 ## Notes
 
 - Demo data: one society, 18 products and 12 open groups, kept in the browser's localStorage. "Reset demo data" in the app's footer restores it. Neighbours joining is simulated so prices move while you watch.

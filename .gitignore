@@ -8,3 +8,6 @@ assets/photos/img/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Playwright logs from local testing
+.playwright-mcp/

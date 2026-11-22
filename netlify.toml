@@ -1,0 +1,23 @@
+# GroupBuy is static HTML, CSS and JS: no build step, the repo root is the site.
+[build]
+  publish = "."
+  command = ""
+
+# Photos and icons rarely change: let browsers keep them for a week.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+# Pages, app code and styles change with each push: always check for a newer copy.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/app/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
